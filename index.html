@@ -326,7 +326,7 @@ button {
     color: var(--text);
 }
 
-.example-button {
+.save-button {
     background: var(--green);
     color: white;
 }
@@ -343,6 +343,23 @@ button:active {
     line-height: 1.6;
 }
 
+.status-message {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--light-green);
+    color: var(--bright-green);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.status-message.error {
+    background: #fff0ed;
+    color: #a83224;
+}
+
 footer {
     text-align: center;
     font-size: 11px;
@@ -356,6 +373,7 @@ footer {
 }
 
 @media (max-width: 360px) {
+
     .container {
         padding: 9px;
     }
@@ -371,6 +389,7 @@ footer {
     .adjusted-price {
         font-size: 22px;
     }
+
 }
 
 </style>
@@ -381,14 +400,20 @@ footer {
 <div class="container">
 
     <header>
+
         <div class="logo">⛽</div>
+
         <h1>FUEL OR FOOL?</h1>
-        <p>Cheapest at the pump.<br>
-        But cheapest in your pocket?</p>
+
+        <p>
+            Cheapest at the pump.<br>
+            But cheapest in your pocket?
+        </p>
 
         <div class="tagline">
             SILLY NAME. SERIOUS SAVINGS.
         </div>
+
     </header>
 
     <!-- VEHICLE DETAILS -->
@@ -400,6 +425,7 @@ footer {
         <div class="grid">
 
             <div>
+
                 <label for="economy">
                     Fuel economy (L/100 km)
                 </label>
@@ -413,9 +439,11 @@ footer {
                     step="0.1"
                     value="7"
                 >
+
             </div>
 
             <div>
+
                 <label for="litres">
                     Fuel to purchase (L)
                 </label>
@@ -429,13 +457,16 @@ footer {
                     step="0.1"
                     value="50"
                 >
+
             </div>
 
         </div>
 
         <p class="description" style="margin-bottom:0">
-            Your vehicle details are automatically saved
-            on this device.
+
+            Select Save settings to remember your vehicle
+            and petrol station details on this device.
+
         </p>
 
     </section>
@@ -605,11 +636,13 @@ footer {
             <table>
 
                 <thead>
+
                     <tr>
                         <th></th>
                         <th id="tableNameA">Station A</th>
                         <th id="tableNameB">Station B</th>
                     </tr>
+
                 </thead>
 
                 <tbody>
@@ -759,25 +792,44 @@ footer {
 
         <button
             type="button"
-            class="example-button"
-            id="exampleButton">
+            class="save-button"
+            id="saveButton">
 
-            Load example
+            Save settings
 
         </button>
 
     </div>
 
+    <!-- SAVE CONFIRMATION -->
+
+    <div
+        id="statusMessage"
+        class="status-message"
+        role="status"
+        aria-live="polite"
+        hidden>
+    </div>
+
     <footer>
 
         <p>
+
             Calculations assume a dedicated return journey
             and constant fuel economy. Travel fuel is valued
             at each station's advertised petrol price.
             Tolls, vehicle wear and travel time are excluded.
+
         </p>
 
-        <strong>FUEL OR FOOL? — V1.0</strong>
+        <p>
+
+            Saved petrol prices are manually entered
+            and may no longer be current.
+
+        </p>
+
+        <strong>FUEL OR FOOL? — V1.1</strong>
 
         <br>
 
@@ -791,6 +843,8 @@ footer {
 
 const $ = id => document.getElementById(id);
 
+const STORAGE_KEY = "fuelorfool_settings";
+
 const fields = [
     "economy",
     "litres",
@@ -801,6 +855,19 @@ const fields = [
     "priceB",
     "distanceB"
 ];
+
+const stationFields = [
+    "nameA",
+    "priceA",
+    "distanceA",
+    "nameB",
+    "priceB",
+    "distanceB"
+];
+
+let messageTimer;
+
+// FORMATTING
 
 function money(value) {
 
@@ -836,73 +903,185 @@ function valid(id) {
 
 }
 
-// SAVE VEHICLE DETAILS
+// STATUS MESSAGE
 
-function saveVehicle() {
+function showMessage(message, error = false) {
+
+    clearTimeout(messageTimer);
+
+    $("statusMessage").textContent = message;
+
+    $("statusMessage").classList.toggle(
+        "error",
+        error
+    );
+
+    $("statusMessage").hidden = false;
+
+    messageTimer = setTimeout(() => {
+
+        $("statusMessage").hidden = true;
+
+    }, 5000);
+
+}
+
+function hideMessage() {
+
+    clearTimeout(messageTimer);
+
+    $("statusMessage").hidden = true;
+
+}
+
+// SAVE ALL SETTINGS
+
+function saveSettings(showConfirmation = true) {
+
+    if (!valid("economy") || !valid("litres")) {
+
+        showMessage(
+            "Please enter valid vehicle details before saving.",
+            true
+        );
+
+        return false;
+
+    }
+
+    const numericStationFields = [
+        "priceA",
+        "distanceA",
+        "priceB",
+        "distanceB"
+    ];
+
+    const invalidStationField =
+        numericStationFields.some(id => {
+
+            return $(id).value.trim() !== ""
+                && !valid(id);
+
+        });
+
+    if (invalidStationField) {
+
+        showMessage(
+            "Please check your petrol prices and distances.",
+            true
+        );
+
+        return false;
+
+    }
+
+    const settings = {};
+
+    fields.forEach(id => {
+
+        settings[id] = $(id).value;
+
+    });
 
     try {
 
-        if (valid("economy")) {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(settings)
+        );
 
-            localStorage.setItem(
-                "fuelorfool_economy",
-                $("economy").value
+        if (showConfirmation) {
+
+            showMessage(
+                "✓ Settings saved successfully!"
             );
 
         }
 
-        if (valid("litres")) {
-
-            localStorage.setItem(
-                "fuelorfool_litres",
-                $("litres").value
-            );
-
-        }
+        return true;
 
     } catch (error) {
 
-        // Calculator still works if storage is unavailable.
+        showMessage(
+            "Unable to save settings. Please check your browser storage permissions.",
+            true
+        );
+
+        return false;
 
     }
 
 }
 
-function loadVehicle() {
+// LOAD SAVED SETTINGS
+
+function loadSettings() {
 
     try {
 
-        const economy = localStorage.getItem(
-            "fuelorfool_economy"
+        const saved = localStorage.getItem(
+            STORAGE_KEY
         );
 
-        const litres = localStorage.getItem(
-            "fuelorfool_litres"
-        );
+        if (saved !== null) {
 
-        if (economy !== null) {
+            const settings = JSON.parse(saved);
 
-            $("economy").value = economy;
+            if (settings && typeof settings === "object") {
 
-            if (!valid("economy")) {
-                $("economy").value = 7;
+                fields.forEach(id => {
+
+                    if (typeof settings[id] === "string") {
+
+                        $(id).value = settings[id];
+
+                    }
+
+                });
+
             }
 
-        }
+        } else {
 
-        if (litres !== null) {
+            // Retain vehicle details from V1.0.
 
-            $("litres").value = litres;
+            const oldEconomy = localStorage.getItem(
+                "fuelorfool_economy"
+            );
 
-            if (!valid("litres")) {
-                $("litres").value = 50;
+            const oldLitres = localStorage.getItem(
+                "fuelorfool_litres"
+            );
+
+            if (oldEconomy !== null) {
+
+                $("economy").value = oldEconomy;
+
+            }
+
+            if (oldLitres !== null) {
+
+                $("litres").value = oldLitres;
+
             }
 
         }
 
     } catch (error) {
 
-        // Use default values.
+        // Calculator still works without saved settings.
+
+    }
+
+    if (!valid("economy")) {
+
+        $("economy").value = 7;
+
+    }
+
+    if (!valid("litres")) {
+
+        $("litres").value = 50;
 
     }
 
@@ -916,8 +1095,6 @@ function calculateStation(
     economy,
     litres
 ) {
-
-    // Convert cents per litre to dollars.
 
     const pumpPrice = price / 100;
 
@@ -954,8 +1131,6 @@ function calculateStation(
 // UPDATE RESULTS
 
 function calculate() {
-
-    saveVehicle();
 
     const requiredFields = [
         "economy",
@@ -1198,10 +1373,20 @@ function calculate() {
         $("breakEven").textContent =
             "Same pump price";
 
-        $("breakEvenMessage").textContent =
-            "Both stations charge the same price per litre. " +
-            "The station with the lower travel cost offers " +
-            "the better value.";
+        if (Math.abs(A.travelCost - B.travelCost) < 0.000001) {
+
+            $("breakEvenMessage").textContent =
+                "Both stations have identical pump prices " +
+                "and travel costs.";
+
+        } else {
+
+            $("breakEvenMessage").textContent =
+                "Both stations charge the same price per litre. " +
+                "The station with the lower travel cost offers " +
+                "the better value.";
+
+        }
 
     } else {
 
@@ -1250,14 +1435,7 @@ function calculate() {
 
 function clearComparison() {
 
-    [
-        "nameA",
-        "priceA",
-        "distanceA",
-        "nameB",
-        "priceB",
-        "distanceB"
-    ].forEach(id => {
+    stationFields.forEach(id => {
 
         $(id).value = "";
 
@@ -1265,24 +1443,69 @@ function clearComparison() {
 
     calculate();
 
-}
+    try {
 
-// LOAD EXAMPLE
+        let saved = {};
 
-function loadExample() {
+        const existing = localStorage.getItem(
+            STORAGE_KEY
+        );
 
-    $("economy").value = 7;
-    $("litres").value = 50;
+        if (existing !== null) {
 
-    $("nameA").value = "Station A";
-    $("priceA").value = 188;
-    $("distanceA").value = 50;
+            try {
 
-    $("nameB").value = "Station B";
-    $("priceB").value = 198;
-    $("distanceB").value = 20;
+                const parsed = JSON.parse(existing);
 
-    calculate();
+                if (parsed && typeof parsed === "object") {
+
+                    saved = parsed;
+
+                }
+
+            } catch (error) {
+
+                saved = {};
+
+            }
+
+        }
+
+        if (valid("economy")) {
+
+            saved.economy = $("economy").value;
+
+        }
+
+        if (valid("litres")) {
+
+            saved.litres = $("litres").value;
+
+        }
+
+        stationFields.forEach(id => {
+
+            saved[id] = "";
+
+        });
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(saved)
+        );
+
+        showMessage(
+            "✓ Comparison cleared. Vehicle details retained."
+        );
+
+    } catch (error) {
+
+        showMessage(
+            "Comparison cleared, but saved settings could not be updated.",
+            true
+        );
+
+    }
 
 }
 
@@ -1290,7 +1513,12 @@ function loadExample() {
 
 fields.forEach(id => {
 
-    $(id).addEventListener("input", calculate);
+    $(id).addEventListener("input", () => {
+
+        hideMessage();
+        calculate();
+
+    });
 
 });
 
@@ -1299,14 +1527,14 @@ $("clearButton").addEventListener(
     clearComparison
 );
 
-$("exampleButton").addEventListener(
+$("saveButton").addEventListener(
     "click",
-    loadExample
+    () => saveSettings(true)
 );
 
 // INITIALISE
 
-loadVehicle();
+loadSettings();
 calculate();
 
 </script>
