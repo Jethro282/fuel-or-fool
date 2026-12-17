@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c32">
+
+<title>Fuel or Fool?</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #123c32;
+    --light-green: #e8f5ec;
+    --bright-green: #23834e;
+    --orange: #e9a23b;
+    --background: #f1f4f3;
+    --text: #20312b;
+    --muted: #697872;
+    --border: #dce4df;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 15px;
+}
+
+header {
+    background: var(--green);
+    color: white;
+    padding: 30px 15px;
+    text-align: center;
+    border-radius: 18px;
+    margin-bottom: 15px;
+}
+
+.logo {
+    font-size: 42px;
+    margin-bottom: 5px;
+}
+
+header h1 {
+    font-size: 35px;
+    margin: 5px 0;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+header p {
+    font-size: 14px;
+    margin: 8px 0;
+    color: #c5e5d4;
+}
+
+.tagline {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 18px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 17px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 17px;
+    margin: 0 0 15px;
+}
+
+h3 {
+    font-size: 15px;
+    margin: 0 0 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.grid > * {
+    min-width: 0;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 9px;
+    font-size: 17px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fafcfb;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--bright-green);
+    box-shadow: 0 0 0 2px #23834e22;
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+.field:last-child {
+    margin-bottom: 0;
+}
+
+.station {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 15px;
+    padding: 13px;
+    margin-bottom: 15px;
+    transition: border-color 0.2s;
+}
+
+.station.winner {
+    border-color: var(--bright-green);
+    background: var(--light-green);
+}
+
+.station-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.result-banner {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 24px 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.result-heading {
+    color: #b8e6c9;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.saving {
+    font-size: 48px;
+    font-weight: 900;
+    margin: 8px 0;
+}
+
+.result-detail {
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th, td {
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+th {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+th:first-child,
+td:first-child {
+    width: 44%;
+    text-align: left;
+}
+
+th:not(:first-child),
+td:not(:first-child) {
+    text-align: right;
+}
+
+td:not(:first-child) {
+    font-weight: 600;
+}
+
+.total-row {
+    background: #f0f4f2;
+    font-weight: bold;
+}
+
+.best-value {
+    color: var(--bright-green);
+    font-weight: 800 !important;
+}
+
+.adjusted-card {
+    background: var(--light-green);
+    border: 1px solid #c8e2d0;
+}
+
+.adjusted-price {
+    font-size: 27px;
+    font-weight: 800;
+    margin: 7px 0;
+}
+
+.price-box {
+    background: white;
+    border-radius: 10px;
+    padding: 12px 7px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.price-box.best {
+    border: 2px solid var(--bright-green);
+}
+
+.price-name {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.bar {
+    height: 12px;
+    background: #dce5df;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    margin-top: 10px;
+}
+
+.bar-pump {
+    background: var(--bright-green);
+}
+
+.bar-travel {
+    background: var(--orange);
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+.break-even {
+    border-left: 5px solid var(--orange);
+}
+
+.break-even-value {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.description {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+button {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 8px;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.clear-button {
+    background: #e2e8e4;
+    color: var(--text);
+}
+
+.example-button {
+    background: var(--green);
+    color: white;
+}
+
+button:active {
+    opacity: 0.8;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 25px 15px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--muted);
+    padding: 10px 5px 25px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 360px) {
+    .container {
+        padding: 9px;
+    }
+
+    .station {
+        padding: 9px;
+    }
+
+    .grid {
+        gap: 8px;
+    }
+
+    .adjusted-price {
+        font-size: 22px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">⛽</div>
+        <h1>FUEL OR FOOL?</h1>
+        <p>Cheapest at the pump.<br>
+        But cheapest in your pocket?</p>
+
+        <div class="tagline">
+            SILLY NAME. SERIOUS SAVINGS.
+        </div>
+    </header>
+
+    <!-- VEHICLE DETAILS -->
+
+    <section class="card">
+
+        <h2>Your vehicle</h2>
+
+        <div class="grid">
+
+            <div>
+                <label for="economy">
+                    Fuel economy (L/100 km)
+                </label>
+
+                <input
+                    id="economy"
+                    type="number"
+                    inputmode="decimal"
+                    min="0.1"
+                    max="100"
+                    step="0.1"
+                    value="7"
+                >
+            </div>
+
+            <div>
+                <label for="litres">
+                    Fuel to purchase (L)
+                </label>
+
+                <input
+                    id="litres"
+                    type="number"
+                    inputmode="decimal"
+                    min="0.1"
+                    max="1000"
+                    step="0.1"
+                    value="50"
+                >
+            </div>
+
+        </div>
+
+        <p class="description" style="margin-bottom:0">
+            Your vehicle details are automatically saved
+            on this device.
+        </p>
+
+    </section>
+
+    <!-- PETROL STATIONS -->
+
+    <div class="grid">
+
+        <section class="station" id="stationA">
+
+            <div class="station-label">
+                STATION A
+            </div>
+
+            <div class="field">
+
+                <label for="nameA">
+                    Station name (optional)
+                </label>
+
+                <input
+                    id="nameA"
+                    type="text"
+                    maxlength="50"
+                    placeholder="Station A"
+                >
+
+            </div>
+
+            <div class="field">
+
+                <label for="priceA">
+                    Petrol price (¢/L)
+                </label>
+
+                <input
+                    id="priceA"
+                    type="number"
+                    inputmode="decimal"
+                    min="0.1"
+                    max="2000"
+                    step="0.1"
+                    placeholder="188.9"
+                >
+
+            </div>
+
+            <div class="field">
+
+                <label for="distanceA">
+                    Distance away (km)
+                </label>
+
+                <input
+                    id="distanceA"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    max="10000"
+                    step="0.1"
+                    placeholder="50"
+                >
+
+            </div>
+
+        </section>
+
+        <section class="station" id="stationB">
+
+            <div class="station-label">
+                STATION B
+            </div>
+
+            <div class="field">
+
+                <label for="nameB">
+                    Station name (optional)
+                </label>
+
+                <input
+                    id="nameB"
+                    type="text"
+                    maxlength="50"
+                    placeholder="Station B"
+                >
+
+            </div>
+
+            <div class="field">
+
+                <label for="priceB">
+                    Petrol price (¢/L)
+                </label>
+
+                <input
+                    id="priceB"
+                    type="number"
+                    inputmode="decimal"
+                    min="0.1"
+                    max="2000"
+                    step="0.1"
+                    placeholder="198.9"
+                >
+
+            </div>
+
+            <div class="field">
+
+                <label for="distanceB">
+                    Distance away (km)
+                </label>
+
+                <input
+                    id="distanceB"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    max="10000"
+                    step="0.1"
+                    placeholder="20"
+                >
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <div class="card" id="emptyState">
+
+        <div class="empty-state" id="emptyMessage">
+
+            Enter the petrol price and one-way driving
+            distance for both stations to discover
+            which offers the best overall value.
+
+        </div>
+
+    </div>
+
+    <!-- RESULTS -->
+
+    <div id="results" hidden aria-live="polite">
+
+        <section class="result-banner">
+
+            <div class="result-heading" id="winnerHeading">
+                BEST OVERALL VALUE
+            </div>
+
+            <div class="saving" id="saving">
+                $0.00
+            </div>
+
+            <div class="result-detail" id="winnerName"></div>
+
+            <div class="result-detail" id="distanceMessage"></div>
+
+        </section>
+
+        <!-- COST BREAKDOWN -->
+
+        <section class="card">
+
+            <h2>Cost comparison</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th id="tableNameA">Station A</th>
+                        <th id="tableNameB">Station B</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Pump price</td>
+                        <td id="pumpA"></td>
+                        <td id="pumpB"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Return distance</td>
+                        <td id="returnA"></td>
+                        <td id="returnB"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Travel fuel used</td>
+                        <td id="usedA"></td>
+                        <td id="usedB"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Travel cost</td>
+                        <td id="travelA"></td>
+                        <td id="travelB"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Fill-up cost</td>
+                        <td id="fillA"></td>
+                        <td id="fillB"></td>
+                    </tr>
+
+                    <tr class="total-row">
+                        <td>Total cost</td>
+                        <td id="totalA"></td>
+                        <td id="totalB"></td>
+                    </tr>
+
+                    <tr class="total-row">
+                        <td>Adjusted price</td>
+                        <td id="adjustedA"></td>
+                        <td id="adjustedB"></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- TRUE PETROL PRICE -->
+
+        <section class="card adjusted-card">
+
+            <h2>The true price of your petrol</h2>
+
+            <div class="grid">
+
+                <div class="price-box" id="priceBoxA">
+
+                    <div class="price-name" id="priceNameA">
+                        Station A
+                    </div>
+
+                    <div class="adjusted-price" id="trueA"></div>
+
+                    <div class="bar">
+                        <div class="bar-pump" id="barPumpA"></div>
+                        <div class="bar-travel" id="barTravelA"></div>
+                    </div>
+
+                </div>
+
+                <div class="price-box" id="priceBoxB">
+
+                    <div class="price-name" id="priceNameB">
+                        Station B
+                    </div>
+
+                    <div class="adjusted-price" id="trueB"></div>
+
+                    <div class="bar">
+                        <div class="bar-pump" id="barPumpB"></div>
+                        <div class="bar-travel" id="barTravelB"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="legend">
+
+                <span>
+                    <i class="dot"
+                       style="background:#23834e"></i>
+                    Pump price
+                </span>
+
+                <span>
+                    <i class="dot"
+                       style="background:#e9a23b"></i>
+                    Travel cost
+                </span>
+
+            </div>
+
+            <p class="description" style="margin-bottom:0">
+
+                The adjusted price includes the cost of
+                travelling to and from each petrol station,
+                spread across the litres purchased.
+
+            </p>
+
+        </section>
+
+        <!-- BREAK EVEN -->
+
+        <section class="card break-even">
+
+            <h2>When does cheaper petrol pay off?</h2>
+
+            <div class="break-even-value" id="breakEven">
+                —
+            </div>
+
+            <div class="description" id="breakEvenMessage"></div>
+
+        </section>
+
+    </div>
+
+    <!-- BUTTONS -->
+
+    <div class="grid">
+
+        <button
+            type="button"
+            class="clear-button"
+            id="clearButton">
+
+            Clear comparison
+
+        </button>
+
+        <button
+            type="button"
+            class="example-button"
+            id="exampleButton">
+
+            Load example
+
+        </button>
+
+    </div>
+
+    <footer>
+
+        <p>
+            Calculations assume a dedicated return journey
+            and constant fuel economy. Travel fuel is valued
+            at each station's advertised petrol price.
+            Tolls, vehicle wear and travel time are excluded.
+        </p>
+
+        <strong>FUEL OR FOOL? — V1.0</strong>
+
+        <br>
+
+        A Choffie creation
+
+    </footer>
+
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const fields = [
+    "economy",
+    "litres",
+    "nameA",
+    "priceA",
+    "distanceA",
+    "nameB",
+    "priceB",
+    "distanceB"
+];
+
+function money(value) {
+
+    return value.toLocaleString("en-AU", {
+        style: "currency",
+        currency: "AUD"
+    });
+
+}
+
+function cents(value) {
+
+    return value.toFixed(1) + "¢";
+
+}
+
+function number(id) {
+
+    const value = $(id).value.trim();
+
+    return value === "" ? NaN : Number(value);
+
+}
+
+function valid(id) {
+
+    const input = $(id);
+    const value = number(id);
+
+    return Number.isFinite(value)
+        && value >= Number(input.min)
+        && value <= Number(input.max);
+
+}
+
+// SAVE VEHICLE DETAILS
+
+function saveVehicle() {
+
+    try {
+
+        if (valid("economy")) {
+
+            localStorage.setItem(
+                "fuelorfool_economy",
+                $("economy").value
+            );
+
+        }
+
+        if (valid("litres")) {
+
+            localStorage.setItem(
+                "fuelorfool_litres",
+                $("litres").value
+            );
+
+        }
+
+    } catch (error) {
+
+        // Calculator still works if storage is unavailable.
+
+    }
+
+}
+
+function loadVehicle() {
+
+    try {
+
+        const economy = localStorage.getItem(
+            "fuelorfool_economy"
+        );
+
+        const litres = localStorage.getItem(
+            "fuelorfool_litres"
+        );
+
+        if (economy !== null) {
+
+            $("economy").value = economy;
+
+            if (!valid("economy")) {
+                $("economy").value = 7;
+            }
+
+        }
+
+        if (litres !== null) {
+
+            $("litres").value = litres;
+
+            if (!valid("litres")) {
+                $("litres").value = 50;
+            }
+
+        }
+
+    } catch (error) {
+
+        // Use default values.
+
+    }
+
+}
+
+// CALCULATE EACH STATION
+
+function calculateStation(
+    price,
+    distance,
+    economy,
+    litres
+) {
+
+    // Convert cents per litre to dollars.
+
+    const pumpPrice = price / 100;
+
+    const returnDistance = distance * 2;
+
+    const fuelUsed =
+        returnDistance * economy / 100;
+
+    const travelCost =
+        fuelUsed * pumpPrice;
+
+    const fillCost =
+        litres * pumpPrice;
+
+    const totalCost =
+        travelCost + fillCost;
+
+    const adjustedPrice =
+        totalCost / litres * 100;
+
+    return {
+        price,
+        pumpPrice,
+        returnDistance,
+        fuelUsed,
+        travelCost,
+        fillCost,
+        totalCost,
+        adjustedPrice
+    };
+
+}
+
+// UPDATE RESULTS
+
+function calculate() {
+
+    saveVehicle();
+
+    const requiredFields = [
+        "economy",
+        "litres",
+        "priceA",
+        "distanceA",
+        "priceB",
+        "distanceB"
+    ];
+
+    $("stationA").classList.remove("winner");
+    $("stationB").classList.remove("winner");
+
+    if (!requiredFields.every(valid)) {
+
+        $("results").hidden = true;
+        $("emptyState").hidden = false;
+
+        $("emptyMessage").textContent =
+            "Enter valid fuel economy, purchase volume, " +
+            "petrol prices and one-way distances for both " +
+            "stations. Distances may be zero.";
+
+        return;
+
+    }
+
+    const economy = number("economy");
+    const litres = number("litres");
+
+    const nameA =
+        $("nameA").value.trim() || "Station A";
+
+    const nameB =
+        $("nameB").value.trim() || "Station B";
+
+    const A = calculateStation(
+        number("priceA"),
+        number("distanceA"),
+        economy,
+        litres
+    );
+
+    const B = calculateStation(
+        number("priceB"),
+        number("distanceB"),
+        economy,
+        litres
+    );
+
+    $("emptyState").hidden = true;
+    $("results").hidden = false;
+
+    // STATION NAMES
+
+    $("tableNameA").textContent = nameA;
+    $("tableNameB").textContent = nameB;
+
+    $("priceNameA").textContent = nameA;
+    $("priceNameB").textContent = nameB;
+
+    // COST COMPARISON
+
+    $("pumpA").textContent = cents(A.price);
+    $("pumpB").textContent = cents(B.price);
+
+    $("returnA").textContent =
+        A.returnDistance.toFixed(1) + " km";
+
+    $("returnB").textContent =
+        B.returnDistance.toFixed(1) + " km";
+
+    $("usedA").textContent =
+        A.fuelUsed.toFixed(2) + " L";
+
+    $("usedB").textContent =
+        B.fuelUsed.toFixed(2) + " L";
+
+    $("travelA").textContent = money(A.travelCost);
+    $("travelB").textContent = money(B.travelCost);
+
+    $("fillA").textContent = money(A.fillCost);
+    $("fillB").textContent = money(B.fillCost);
+
+    $("totalA").textContent = money(A.totalCost);
+    $("totalB").textContent = money(B.totalCost);
+
+    $("adjustedA").textContent =
+        cents(A.adjustedPrice);
+
+    $("adjustedB").textContent =
+        cents(B.adjustedPrice);
+
+    $("trueA").textContent =
+        cents(A.adjustedPrice);
+
+    $("trueB").textContent =
+        cents(B.adjustedPrice);
+
+    // REMOVE PREVIOUS WINNER HIGHLIGHTS
+
+    [
+        "totalA",
+        "totalB",
+        "adjustedA",
+        "adjustedB"
+    ].forEach(id => {
+
+        $(id).classList.remove("best-value");
+
+    });
+
+    $("priceBoxA").classList.remove("best");
+    $("priceBoxB").classList.remove("best");
+
+    // DETERMINE WINNER
+
+    const difference = A.totalCost - B.totalCost;
+
+    const saving = Math.abs(difference);
+
+    $("saving").textContent = money(saving);
+
+    if (saving < 0.005) {
+
+        $("winnerHeading").textContent =
+            "IT'S A TIE!";
+
+        $("winnerName").textContent =
+            "Both stations offer virtually the same value.";
+
+        const distanceDifference = Math.abs(
+            A.returnDistance - B.returnDistance
+        );
+
+        if (distanceDifference > 0.001) {
+
+            const closest =
+                A.returnDistance < B.returnDistance
+                ? nameA : nameB;
+
+            $("distanceMessage").textContent =
+                closest + " requires " +
+                distanceDifference.toFixed(1) +
+                " km less driving.";
+
+        } else {
+
+            $("distanceMessage").textContent = "";
+
+        }
+
+    } else {
+
+        const winner = difference < 0 ? A : B;
+        const loser = difference < 0 ? B : A;
+
+        const winnerName =
+            difference < 0 ? nameA : nameB;
+
+        const winnerLetter =
+            difference < 0 ? "A" : "B";
+
+        $("winnerHeading").textContent =
+            "BEST OVERALL VALUE";
+
+        $("winnerName").textContent =
+            "You save " + money(saving) +
+            " by choosing " + winnerName + ".";
+
+        $("station" + winnerLetter)
+            .classList.add("winner");
+
+        $("priceBox" + winnerLetter)
+            .classList.add("best");
+
+        $("total" + winnerLetter)
+            .classList.add("best-value");
+
+        $("adjusted" + winnerLetter)
+            .classList.add("best-value");
+
+        const distanceSaved =
+            loser.returnDistance -
+            winner.returnDistance;
+
+        if (distanceSaved > 0.001) {
+
+            $("distanceMessage").textContent =
+                "And " + distanceSaved.toFixed(1) +
+                " km less driving!";
+
+        } else if (distanceSaved < -0.001) {
+
+            $("distanceMessage").textContent =
+                "But requires " +
+                Math.abs(distanceSaved).toFixed(1) +
+                " km of additional driving.";
+
+        } else {
+
+            $("distanceMessage").textContent =
+                "Both stations require the same travel distance.";
+
+        }
+
+    }
+
+    // ADJUSTED PRICE BARS
+
+    const maximum = Math.max(
+        A.adjustedPrice,
+        B.adjustedPrice
+    );
+
+    function updateBar(station, letter) {
+
+        const pumpPercentage =
+            station.price / maximum * 100;
+
+        const travelPercentage =
+            (station.adjustedPrice - station.price)
+            / maximum * 100;
+
+        $("barPump" + letter).style.width =
+            pumpPercentage + "%";
+
+        $("barTravel" + letter).style.width =
+            Math.max(0, travelPercentage) + "%";
+
+    }
+
+    updateBar(A, "A");
+    updateBar(B, "B");
+
+    // BREAK-EVEN CALCULATION
+
+    if (Math.abs(A.pumpPrice - B.pumpPrice) < 0.0000001) {
+
+        $("breakEven").textContent =
+            "Same pump price";
+
+        $("breakEvenMessage").textContent =
+            "Both stations charge the same price per litre. " +
+            "The station with the lower travel cost offers " +
+            "the better value.";
+
+    } else {
+
+        const breakEvenLitres =
+            (B.travelCost - A.travelCost) /
+            (A.pumpPrice - B.pumpPrice);
+
+        const cheaperPump =
+            A.pumpPrice < B.pumpPrice
+            ? nameA : nameB;
+
+        const dearerPump =
+            A.pumpPrice < B.pumpPrice
+            ? nameB : nameA;
+
+        if (breakEvenLitres > 0.000001) {
+
+            $("breakEven").textContent =
+                breakEvenLitres.toFixed(2) + " litres";
+
+            $("breakEvenMessage").textContent =
+                "Purchase more than approximately " +
+                breakEvenLitres.toFixed(2) +
+                " litres and " + cheaperPump +
+                " becomes the better deal. Below this " +
+                "volume, " + dearerPump +
+                " offers better overall value.";
+
+        } else {
+
+            $("breakEven").textContent =
+                "No minimum";
+
+            $("breakEvenMessage").textContent =
+                cheaperPump +
+                " offers better overall value regardless " +
+                "of how much petrol you purchase.";
+
+        }
+
+    }
+
+}
+
+// CLEAR COMPARISON
+
+function clearComparison() {
+
+    [
+        "nameA",
+        "priceA",
+        "distanceA",
+        "nameB",
+        "priceB",
+        "distanceB"
+    ].forEach(id => {
+
+        $(id).value = "";
+
+    });
+
+    calculate();
+
+}
+
+// LOAD EXAMPLE
+
+function loadExample() {
+
+    $("economy").value = 7;
+    $("litres").value = 50;
+
+    $("nameA").value = "Station A";
+    $("priceA").value = 188;
+    $("distanceA").value = 50;
+
+    $("nameB").value = "Station B";
+    $("priceB").value = 198;
+    $("distanceB").value = 20;
+
+    calculate();
+
+}
+
+// EVENT LISTENERS
+
+fields.forEach(id => {
+
+    $(id).addEventListener("input", calculate);
+
+});
+
+$("clearButton").addEventListener(
+    "click",
+    clearComparison
+);
+
+$("exampleButton").addEventListener(
+    "click",
+    loadExample
+);
+
+// INITIALISE
+
+loadVehicle();
+calculate();
+
+</script>
+
+</body>
+</html>
