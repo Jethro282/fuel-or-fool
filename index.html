@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -85,11 +86,6 @@ h2 {
     margin: 0 0 15px;
 }
 
-h3 {
-    font-size: 15px;
-    margin: 0 0 15px;
-}
-
 .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -133,6 +129,72 @@ input:focus {
     margin-bottom: 0;
 }
 
+/* JOURNEY SELECTOR */
+
+.mode-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    background: #e2e8e4;
+    padding: 5px;
+    border-radius: 12px;
+}
+
+.mode-button {
+    background: transparent;
+    color: var(--muted);
+    padding: 14px 5px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mode-button.active {
+    background: var(--green);
+    color: white;
+}
+
+.journey-description {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    text-align: center;
+    margin: 14px 0 0;
+}
+
+/* JOURNEY DIAGRAM */
+
+.journey-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 0 5px;
+}
+
+.journey-point {
+    text-align: center;
+    min-width: 0;
+}
+
+.journey-icon {
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.journey-label {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.journey-arrow {
+    font-size: 25px;
+    color: var(--bright-green);
+    font-weight: bold;
+}
+
+/* PETROL STATIONS */
+
 .station {
     background: white;
     border: 2px solid var(--border);
@@ -154,6 +216,8 @@ input:focus {
     color: var(--muted);
     margin-bottom: 12px;
 }
+
+/* RESULTS */
 
 .result-banner {
     background: var(--green);
@@ -390,6 +454,10 @@ footer {
         font-size: 22px;
     }
 
+    .journey-diagram {
+        gap: 8px;
+    }
+
 }
 
 </style>
@@ -416,6 +484,109 @@ footer {
 
     </header>
 
+    <!-- JOURNEY TYPE -->
+
+    <section class="card">
+
+        <h2>Journey type</h2>
+
+        <div class="mode-selector">
+
+            <button
+                type="button"
+                id="roundButton"
+                class="mode-button active"
+                aria-pressed="true">
+
+                Round Trip
+
+            </button>
+
+            <button
+                type="button"
+                id="alongButton"
+                class="mode-button"
+                aria-pressed="false">
+
+                Along the Way
+
+            </button>
+
+        </div>
+
+        <!-- ROUND TRIP DIAGRAM -->
+
+        <div id="roundDiagram">
+
+            <div class="journey-diagram">
+
+                <div class="journey-point">
+                    <div class="journey-icon">🏠</div>
+                    <div class="journey-label">Start</div>
+                </div>
+
+                <div class="journey-arrow">⇄</div>
+
+                <div class="journey-point">
+                    <div class="journey-icon">⛽</div>
+                    <div class="journey-label">
+                        Petrol station
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="journey-description">
+
+                Driving to a petrol station and returning
+                to your starting point.
+
+            </p>
+
+        </div>
+
+        <!-- ALONG THE WAY DIAGRAM -->
+
+        <div id="alongDiagram" hidden>
+
+            <div class="journey-diagram">
+
+                <div class="journey-point">
+                    <div class="journey-icon">📍</div>
+                    <div class="journey-label">Start</div>
+                </div>
+
+                <div class="journey-arrow">→</div>
+
+                <div class="journey-point">
+                    <div class="journey-icon">⛽</div>
+                    <div class="journey-label">
+                        Petrol station
+                    </div>
+                </div>
+
+                <div class="journey-arrow">→</div>
+
+                <div class="journey-point">
+                    <div class="journey-icon">🏠</div>
+                    <div class="journey-label">
+                        Destination
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="journey-description">
+
+                Stopping for petrol while travelling
+                to another destination.
+
+            </p>
+
+        </div>
+
+    </section>
+
     <!-- VEHICLE DETAILS -->
 
     <section class="card">
@@ -437,8 +608,7 @@ footer {
                     min="0.1"
                     max="100"
                     step="0.1"
-                    value="7"
-                >
+                    value="7">
 
             </div>
 
@@ -455,8 +625,7 @@ footer {
                     min="0.1"
                     max="1000"
                     step="0.1"
-                    value="50"
-                >
+                    value="50">
 
             </div>
 
@@ -464,8 +633,8 @@ footer {
 
         <p class="description" style="margin-bottom:0">
 
-            Select Save settings to remember your vehicle
-            and petrol station details on this device.
+            Vehicle details are shared between both
+            journey types.
 
         </p>
 
@@ -474,6 +643,8 @@ footer {
     <!-- PETROL STATIONS -->
 
     <div class="grid">
+
+        <!-- STATION A -->
 
         <section class="station" id="stationA">
 
@@ -491,8 +662,7 @@ footer {
                     id="nameA"
                     type="text"
                     maxlength="50"
-                    placeholder="Station A"
-                >
+                    placeholder="Station A">
 
             </div>
 
@@ -509,14 +679,13 @@ footer {
                     min="0.1"
                     max="2000"
                     step="0.1"
-                    placeholder="188.9"
-                >
+                    placeholder="188.9">
 
             </div>
 
             <div class="field">
 
-                <label for="distanceA">
+                <label for="distanceA" id="distanceLabelA">
                     Distance away (km)
                 </label>
 
@@ -527,12 +696,30 @@ footer {
                     min="0"
                     max="10000"
                     step="0.1"
-                    placeholder="50"
-                >
+                    placeholder="20">
+
+            </div>
+
+            <div class="field" id="destinationFieldA" hidden>
+
+                <label for="destinationA">
+                    Station to destination (km)
+                </label>
+
+                <input
+                    id="destinationA"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    max="10000"
+                    step="0.1"
+                    placeholder="15">
 
             </div>
 
         </section>
+
+        <!-- STATION B -->
 
         <section class="station" id="stationB">
 
@@ -550,8 +737,7 @@ footer {
                     id="nameB"
                     type="text"
                     maxlength="50"
-                    placeholder="Station B"
-                >
+                    placeholder="Station B">
 
             </div>
 
@@ -568,14 +754,13 @@ footer {
                     min="0.1"
                     max="2000"
                     step="0.1"
-                    placeholder="198.9"
-                >
+                    placeholder="198.9">
 
             </div>
 
             <div class="field">
 
-                <label for="distanceB">
+                <label for="distanceB" id="distanceLabelB">
                     Distance away (km)
                 </label>
 
@@ -586,8 +771,24 @@ footer {
                     min="0"
                     max="10000"
                     step="0.1"
-                    placeholder="20"
-                >
+                    placeholder="10">
+
+            </div>
+
+            <div class="field" id="destinationFieldB" hidden>
+
+                <label for="destinationB">
+                    Station to destination (km)
+                </label>
+
+                <input
+                    id="destinationB"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    max="10000"
+                    step="0.1"
+                    placeholder="15">
 
             </div>
 
@@ -595,13 +796,15 @@ footer {
 
     </div>
 
+    <!-- EMPTY STATE -->
+
     <div class="card" id="emptyState">
 
         <div class="empty-state" id="emptyMessage">
 
-            Enter the petrol price and one-way driving
-            distance for both stations to discover
-            which offers the best overall value.
+            Enter your petrol prices and distances
+            to discover which station offers
+            the best overall value.
 
         </div>
 
@@ -627,7 +830,7 @@ footer {
 
         </section>
 
-        <!-- COST BREAKDOWN -->
+        <!-- COST COMPARISON -->
 
         <section class="card">
 
@@ -653,8 +856,22 @@ footer {
                         <td id="pumpB"></td>
                     </tr>
 
+                    <tr id="firstLegRow" hidden>
+                        <td>Start to station</td>
+                        <td id="firstLegA"></td>
+                        <td id="firstLegB"></td>
+                    </tr>
+
+                    <tr id="secondLegRow" hidden>
+                        <td>Station to destination</td>
+                        <td id="secondLegA"></td>
+                        <td id="secondLegB"></td>
+                    </tr>
+
                     <tr>
-                        <td>Return distance</td>
+                        <td id="journeyDistanceLabel">
+                            Return distance
+                        </td>
                         <td id="returnA"></td>
                         <td id="returnB"></td>
                     </tr>
@@ -695,7 +912,7 @@ footer {
 
         </section>
 
-        <!-- TRUE PETROL PRICE -->
+        <!-- ADJUSTED PRICE -->
 
         <section class="card adjusted-card">
 
@@ -751,11 +968,10 @@ footer {
 
             </div>
 
-            <p class="description" style="margin-bottom:0">
-
-                The adjusted price includes the cost of
-                travelling to and from each petrol station,
-                spread across the litres purchased.
+            <p
+                class="description"
+                id="adjustedDescription"
+                style="margin-bottom:0">
 
             </p>
 
@@ -801,8 +1017,6 @@ footer {
 
     </div>
 
-    <!-- SAVE CONFIRMATION -->
-
     <div
         id="statusMessage"
         class="status-message"
@@ -813,12 +1027,13 @@ footer {
 
     <footer>
 
+        <p id="calculationDisclaimer"></p>
+
         <p>
 
-            Calculations assume a dedicated return journey
-            and constant fuel economy. Travel fuel is valued
-            at each station's advertised petrol price.
-            Tolls, vehicle wear and travel time are excluded.
+            Travel fuel is valued at each station's
+            advertised petrol price. Tolls, vehicle wear
+            and travel time are excluded.
 
         </p>
 
@@ -829,7 +1044,7 @@ footer {
 
         </p>
 
-        <strong>FUEL OR FOOL? — V1.1</strong>
+        <strong>FUEL OR FOOL? — V1.2</strong>
 
         <br>
 
@@ -843,29 +1058,49 @@ footer {
 
 const $ = id => document.getElementById(id);
 
-const STORAGE_KEY = "fuelorfool_settings";
+const STORAGE_KEY = "fuelorfool_settings_v12";
 
-const fields = [
-    "economy",
-    "litres",
-    "nameA",
-    "priceA",
-    "distanceA",
-    "nameB",
-    "priceB",
-    "distanceB"
-];
+let currentMode = "round";
+
+let messageTimer;
 
 const stationFields = [
     "nameA",
     "priceA",
     "distanceA",
+    "destinationA",
     "nameB",
     "priceB",
-    "distanceB"
+    "distanceB",
+    "destinationB"
 ];
 
-let messageTimer;
+const allFields = [
+    "economy",
+    "litres",
+    ...stationFields
+];
+
+// EMPTY STATION SETTINGS
+
+function emptyStations() {
+
+    const data = {};
+
+    stationFields.forEach(id => {
+        data[id] = "";
+    });
+
+    return data;
+
+}
+
+// SEPARATE SETTINGS FOR EACH JOURNEY TYPE
+
+let modeData = {
+    round: emptyStations(),
+    along: emptyStations()
+};
 
 // FORMATTING
 
@@ -881,6 +1116,12 @@ function money(value) {
 function cents(value) {
 
     return value.toFixed(1) + "¢";
+
+}
+
+function km(value) {
+
+    return value.toFixed(1) + " km";
 
 }
 
@@ -934,7 +1175,169 @@ function hideMessage() {
 
 }
 
-// SAVE ALL SETTINGS
+// CAPTURE CURRENT MODE
+
+function captureCurrentMode() {
+
+    stationFields.forEach(id => {
+
+        modeData[currentMode][id] = $(id).value;
+
+    });
+
+}
+
+// RESTORE CURRENT MODE
+
+function restoreCurrentMode() {
+
+    stationFields.forEach(id => {
+
+        $(id).value =
+            modeData[currentMode][id] || "";
+
+    });
+
+}
+
+// UPDATE JOURNEY INTERFACE
+
+function updateModeInterface() {
+
+    const along = currentMode === "along";
+
+    $("roundButton").classList.toggle(
+        "active",
+        !along
+    );
+
+    $("alongButton").classList.toggle(
+        "active",
+        along
+    );
+
+    $("roundButton").setAttribute(
+        "aria-pressed",
+        String(!along)
+    );
+
+    $("alongButton").setAttribute(
+        "aria-pressed",
+        String(along)
+    );
+
+    $("roundDiagram").hidden = along;
+
+    $("alongDiagram").hidden = !along;
+
+    $("destinationFieldA").hidden = !along;
+
+    $("destinationFieldB").hidden = !along;
+
+    $("firstLegRow").hidden = !along;
+
+    $("secondLegRow").hidden = !along;
+
+    const distanceLabel = along
+        ? "Start to station (km)"
+        : "Distance away (km)";
+
+    $("distanceLabelA").textContent = distanceLabel;
+
+    $("distanceLabelB").textContent = distanceLabel;
+
+    $("journeyDistanceLabel").textContent = along
+        ? "Total journey"
+        : "Return distance";
+
+    $("adjustedDescription").textContent = along
+
+        ? "The adjusted price includes the cost of the " +
+          "entire journey via each petrol station, spread " +
+          "across the litres purchased. It includes driving " +
+          "you would have undertaken anyway."
+
+        : "The adjusted price includes the cost of " +
+          "travelling to and from each petrol station, " +
+          "spread across the litres purchased.";
+
+    $("calculationDisclaimer").textContent = along
+
+        ? "Along the Way compares the full journey via " +
+          "each petrol station. Use the same starting " +
+          "point and destination for both stations. " +
+          "Calculations assume constant fuel economy."
+
+        : "Round Trip assumes a dedicated return journey " +
+          "and constant fuel economy.";
+
+}
+
+// SWITCH JOURNEY TYPE
+
+function switchMode(newMode) {
+
+    if (newMode !== "round" && newMode !== "along") {
+        return;
+    }
+
+    if (newMode === currentMode) {
+        return;
+    }
+
+    captureCurrentMode();
+
+    currentMode = newMode;
+
+    restoreCurrentMode();
+
+    updateModeInterface();
+
+    hideMessage();
+
+    calculate();
+
+}
+
+// VALIDATE SAVED MODE DATA
+
+function validateModeData(data, mode) {
+
+    const ids = [
+        "priceA",
+        "distanceA",
+        "priceB",
+        "distanceB"
+    ];
+
+    if (mode === "along") {
+
+        ids.push(
+            "destinationA",
+            "destinationB"
+        );
+
+    }
+
+    return ids.every(id => {
+
+        const raw = String(data[id] ?? "").trim();
+
+        if (raw === "") {
+            return true;
+        }
+
+        const value = Number(raw);
+
+        return Number.isFinite(value)
+            && value >= Number($(id).min)
+            && value <= Number($(id).max);
+
+    });
+
+}
+
+// SAVE SETTINGS
 
 function saveSettings(showConfirmation = true) {
 
@@ -949,25 +1352,13 @@ function saveSettings(showConfirmation = true) {
 
     }
 
-    const numericStationFields = [
-        "priceA",
-        "distanceA",
-        "priceB",
-        "distanceB"
-    ];
+    captureCurrentMode();
 
-    const invalidStationField =
-        numericStationFields.some(id => {
-
-            return $(id).value.trim() !== ""
-                && !valid(id);
-
-        });
-
-    if (invalidStationField) {
+    if (!validateModeData(modeData.round, "round")) {
 
         showMessage(
-            "Please check your petrol prices and distances.",
+            "Please check the petrol prices and distances " +
+            "in Round Trip.",
             true
         );
 
@@ -975,13 +1366,31 @@ function saveSettings(showConfirmation = true) {
 
     }
 
-    const settings = {};
+    if (!validateModeData(modeData.along, "along")) {
 
-    fields.forEach(id => {
+        showMessage(
+            "Please check the petrol prices and distances " +
+            "in Along the Way.",
+            true
+        );
 
-        settings[id] = $(id).value;
+        return false;
 
-    });
+    }
+
+    const settings = {
+
+        economy: $("economy").value,
+
+        litres: $("litres").value,
+
+        mode: currentMode,
+
+        round: modeData.round,
+
+        along: modeData.along
+
+    };
 
     try {
 
@@ -993,7 +1402,7 @@ function saveSettings(showConfirmation = true) {
         if (showConfirmation) {
 
             showMessage(
-                "✓ Settings saved successfully!"
+                "✓ Settings saved for both journey types!"
             );
 
         }
@@ -1003,7 +1412,8 @@ function saveSettings(showConfirmation = true) {
     } catch (error) {
 
         showMessage(
-            "Unable to save settings. Please check your browser storage permissions.",
+            "Unable to save settings. Please check " +
+            "your browser storage permissions.",
             true
         );
 
@@ -1013,7 +1423,31 @@ function saveSettings(showConfirmation = true) {
 
 }
 
-// LOAD SAVED SETTINGS
+// COPY SAVED STATION DATA
+
+function copyStationData(source) {
+
+    const data = emptyStations();
+
+    if (source && typeof source === "object") {
+
+        stationFields.forEach(id => {
+
+            if (typeof source[id] === "string") {
+
+                data[id] = source[id];
+
+            }
+
+        });
+
+    }
+
+    return data;
+
+}
+
+// LOAD SETTINGS AND MIGRATE OLDER VERSIONS
 
 function loadSettings() {
 
@@ -1029,39 +1463,85 @@ function loadSettings() {
 
             if (settings && typeof settings === "object") {
 
-                fields.forEach(id => {
+                if (typeof settings.economy === "string") {
 
-                    if (typeof settings[id] === "string") {
+                    $("economy").value = settings.economy;
 
-                        $(id).value = settings[id];
+                }
 
-                    }
+                if (typeof settings.litres === "string") {
 
-                });
+                    $("litres").value = settings.litres;
+
+                }
+
+                currentMode = settings.mode === "along"
+                    ? "along"
+                    : "round";
+
+                modeData.round = copyStationData(
+                    settings.round
+                );
+
+                modeData.along = copyStationData(
+                    settings.along
+                );
 
             }
 
         } else {
 
-            // Retain vehicle details from V1.0.
+            // IMPORT V1.1 SETTINGS
 
-            const oldEconomy = localStorage.getItem(
-                "fuelorfool_economy"
+            const oldSettings = localStorage.getItem(
+                "fuelorfool_settings"
             );
 
-            const oldLitres = localStorage.getItem(
-                "fuelorfool_litres"
-            );
+            if (oldSettings !== null) {
 
-            if (oldEconomy !== null) {
+                const old = JSON.parse(oldSettings);
 
-                $("economy").value = oldEconomy;
+                if (old && typeof old === "object") {
 
-            }
+                    if (typeof old.economy === "string") {
 
-            if (oldLitres !== null) {
+                        $("economy").value = old.economy;
 
-                $("litres").value = oldLitres;
+                    }
+
+                    if (typeof old.litres === "string") {
+
+                        $("litres").value = old.litres;
+
+                    }
+
+                    modeData.round = copyStationData(old);
+
+                }
+
+            } else {
+
+                // IMPORT V1.0 VEHICLE DETAILS
+
+                const oldEconomy = localStorage.getItem(
+                    "fuelorfool_economy"
+                );
+
+                const oldLitres = localStorage.getItem(
+                    "fuelorfool_litres"
+                );
+
+                if (oldEconomy !== null) {
+
+                    $("economy").value = oldEconomy;
+
+                }
+
+                if (oldLitres !== null) {
+
+                    $("litres").value = oldLitres;
+
+                }
 
             }
 
@@ -1085,23 +1565,29 @@ function loadSettings() {
 
     }
 
+    restoreCurrentMode();
+
+    updateModeInterface();
+
 }
 
 // CALCULATE EACH STATION
 
 function calculateStation(
     price,
-    distance,
+    firstDistance,
+    secondDistance,
     economy,
     litres
 ) {
 
     const pumpPrice = price / 100;
 
-    const returnDistance = distance * 2;
+    const totalDistance =
+        firstDistance + secondDistance;
 
     const fuelUsed =
-        returnDistance * economy / 100;
+        totalDistance * economy / 100;
 
     const travelCost =
         fuelUsed * pumpPrice;
@@ -1116,121 +1602,73 @@ function calculateStation(
         totalCost / litres * 100;
 
     return {
+
         price,
         pumpPrice,
-        returnDistance,
+        firstDistance,
+        secondDistance,
+        totalDistance,
         fuelUsed,
         travelCost,
         fillCost,
         totalCost,
         adjustedPrice
+
     };
 
 }
 
-// UPDATE RESULTS
+// DISPLAY STATION RESULTS
 
-function calculate() {
+function displayStation(station, name, letter) {
 
-    const requiredFields = [
-        "economy",
-        "litres",
-        "priceA",
-        "distanceA",
-        "priceB",
-        "distanceB"
-    ];
+    $("tableName" + letter).textContent = name;
+
+    $("priceName" + letter).textContent = name;
+
+    $("pump" + letter).textContent =
+        cents(station.price);
+
+    $("firstLeg" + letter).textContent =
+        km(station.firstDistance);
+
+    $("secondLeg" + letter).textContent =
+        km(station.secondDistance);
+
+    $("return" + letter).textContent =
+        km(station.totalDistance);
+
+    $("used" + letter).textContent =
+        station.fuelUsed.toFixed(2) + " L";
+
+    $("travel" + letter).textContent =
+        money(station.travelCost);
+
+    $("fill" + letter).textContent =
+        money(station.fillCost);
+
+    $("total" + letter).textContent =
+        money(station.totalCost);
+
+    $("adjusted" + letter).textContent =
+        cents(station.adjustedPrice);
+
+    $("true" + letter).textContent =
+        cents(station.adjustedPrice);
+
+}
+
+// REMOVE PREVIOUS WINNER HIGHLIGHTS
+
+function clearHighlights() {
 
     $("stationA").classList.remove("winner");
+
     $("stationB").classList.remove("winner");
 
-    if (!requiredFields.every(valid)) {
+    $("priceBoxA").classList.remove("best");
 
-        $("results").hidden = true;
-        $("emptyState").hidden = false;
-
-        $("emptyMessage").textContent =
-            "Enter valid fuel economy, purchase volume, " +
-            "petrol prices and one-way distances for both " +
-            "stations. Distances may be zero.";
-
-        return;
-
-    }
-
-    const economy = number("economy");
-    const litres = number("litres");
-
-    const nameA =
-        $("nameA").value.trim() || "Station A";
-
-    const nameB =
-        $("nameB").value.trim() || "Station B";
-
-    const A = calculateStation(
-        number("priceA"),
-        number("distanceA"),
-        economy,
-        litres
-    );
-
-    const B = calculateStation(
-        number("priceB"),
-        number("distanceB"),
-        economy,
-        litres
-    );
-
-    $("emptyState").hidden = true;
-    $("results").hidden = false;
-
-    // STATION NAMES
-
-    $("tableNameA").textContent = nameA;
-    $("tableNameB").textContent = nameB;
-
-    $("priceNameA").textContent = nameA;
-    $("priceNameB").textContent = nameB;
-
-    // COST COMPARISON
-
-    $("pumpA").textContent = cents(A.price);
-    $("pumpB").textContent = cents(B.price);
-
-    $("returnA").textContent =
-        A.returnDistance.toFixed(1) + " km";
-
-    $("returnB").textContent =
-        B.returnDistance.toFixed(1) + " km";
-
-    $("usedA").textContent =
-        A.fuelUsed.toFixed(2) + " L";
-
-    $("usedB").textContent =
-        B.fuelUsed.toFixed(2) + " L";
-
-    $("travelA").textContent = money(A.travelCost);
-    $("travelB").textContent = money(B.travelCost);
-
-    $("fillA").textContent = money(A.fillCost);
-    $("fillB").textContent = money(B.fillCost);
-
-    $("totalA").textContent = money(A.totalCost);
-    $("totalB").textContent = money(B.totalCost);
-
-    $("adjustedA").textContent =
-        cents(A.adjustedPrice);
-
-    $("adjustedB").textContent =
-        cents(B.adjustedPrice);
-
-    $("trueA").textContent =
-        cents(A.adjustedPrice);
-
-    $("trueB").textContent =
-        cents(B.adjustedPrice);
-
-    // REMOVE PREVIOUS WINNER HIGHLIGHTS
+    $("priceBoxB").classList.remove("best");
 
     [
         "totalA",
@@ -1243,8 +1681,110 @@ function calculate() {
 
     });
 
-    $("priceBoxA").classList.remove("best");
-    $("priceBoxB").classList.remove("best");
+}
+
+// MAIN CALCULATION
+
+function calculate() {
+
+    clearHighlights();
+
+    const along = currentMode === "along";
+
+    const requiredFields = [
+
+        "economy",
+        "litres",
+        "priceA",
+        "distanceA",
+        "priceB",
+        "distanceB"
+
+    ];
+
+    if (along) {
+
+        requiredFields.push(
+            "destinationA",
+            "destinationB"
+        );
+
+    }
+
+    if (!requiredFields.every(valid)) {
+
+        $("results").hidden = true;
+
+        $("emptyState").hidden = false;
+
+        $("emptyMessage").textContent = along
+
+            ? "Enter petrol prices and both journey distances " +
+              "for each station to compare your options."
+
+            : "Enter petrol prices and one-way driving " +
+              "distances for both stations to compare " +
+              "your options.";
+
+        return;
+
+    }
+
+    const economy = number("economy");
+
+    const litres = number("litres");
+
+    const nameA =
+        $("nameA").value.trim() || "Station A";
+
+    const nameB =
+        $("nameB").value.trim() || "Station B";
+
+    const firstA = number("distanceA");
+
+    const firstB = number("distanceB");
+
+    // ROUND TRIP:
+    // Return distance equals outbound distance.
+    //
+    // ALONG THE WAY:
+    // Second distance is entered separately.
+
+    const secondA = along
+        ? number("destinationA")
+        : firstA;
+
+    const secondB = along
+        ? number("destinationB")
+        : firstB;
+
+    const A = calculateStation(
+
+        number("priceA"),
+        firstA,
+        secondA,
+        economy,
+        litres
+
+    );
+
+    const B = calculateStation(
+
+        number("priceB"),
+        firstB,
+        secondB,
+        economy,
+        litres
+
+    );
+
+    $("emptyState").hidden = true;
+
+    $("results").hidden = false;
+
+    displayStation(A, nameA, "A");
+
+    displayStation(B, nameB, "B");
 
     // DETERMINE WINNER
 
@@ -1263,19 +1803,19 @@ function calculate() {
             "Both stations offer virtually the same value.";
 
         const distanceDifference = Math.abs(
-            A.returnDistance - B.returnDistance
+            A.totalDistance - B.totalDistance
         );
 
         if (distanceDifference > 0.001) {
 
             const closest =
-                A.returnDistance < B.returnDistance
+                A.totalDistance < B.totalDistance
                 ? nameA : nameB;
 
             $("distanceMessage").textContent =
                 closest + " requires " +
-                distanceDifference.toFixed(1) +
-                " km less driving.";
+                km(distanceDifference) +
+                " less driving.";
 
         } else {
 
@@ -1286,6 +1826,7 @@ function calculate() {
     } else {
 
         const winner = difference < 0 ? A : B;
+
         const loser = difference < 0 ? B : A;
 
         const winnerName =
@@ -1314,21 +1855,21 @@ function calculate() {
             .classList.add("best-value");
 
         const distanceSaved =
-            loser.returnDistance -
-            winner.returnDistance;
+            loser.totalDistance -
+            winner.totalDistance;
 
         if (distanceSaved > 0.001) {
 
             $("distanceMessage").textContent =
-                "And " + distanceSaved.toFixed(1) +
-                " km less driving!";
+                "And " + km(distanceSaved) +
+                " less driving!";
 
         } else if (distanceSaved < -0.001) {
 
             $("distanceMessage").textContent =
                 "But requires " +
-                Math.abs(distanceSaved).toFixed(1) +
-                " km of additional driving.";
+                km(Math.abs(distanceSaved)) +
+                " of additional driving.";
 
         } else {
 
@@ -1364,9 +1905,18 @@ function calculate() {
     }
 
     updateBar(A, "A");
+
     updateBar(B, "B");
 
     // BREAK-EVEN CALCULATION
+
+    calculateBreakEven(A, B, nameA, nameB);
+
+}
+
+// BREAK-EVEN CALCULATION
+
+function calculateBreakEven(A, B, nameA, nameB) {
 
     if (Math.abs(A.pumpPrice - B.pumpPrice) < 0.0000001) {
 
@@ -1383,93 +1933,136 @@ function calculate() {
 
             $("breakEvenMessage").textContent =
                 "Both stations charge the same price per litre. " +
-                "The station with the lower travel cost offers " +
-                "the better value.";
+                "The station with the lower travel cost " +
+                "offers better overall value.";
 
         }
+
+        return;
+
+    }
+
+    const breakEvenLitres =
+        (B.travelCost - A.travelCost) /
+        (A.pumpPrice - B.pumpPrice);
+
+    const cheaperPump =
+        A.pumpPrice < B.pumpPrice
+        ? nameA : nameB;
+
+    const dearerPump =
+        A.pumpPrice < B.pumpPrice
+        ? nameB : nameA;
+
+    if (breakEvenLitres > 0.000001) {
+
+        $("breakEven").textContent =
+            breakEvenLitres.toFixed(2) + " litres";
+
+        $("breakEvenMessage").textContent =
+            "Purchase more than approximately " +
+            breakEvenLitres.toFixed(2) +
+            " litres and " + cheaperPump +
+            " becomes the better deal. Below this volume, " +
+            dearerPump +
+            " offers better overall value.";
 
     } else {
 
-        const breakEvenLitres =
-            (B.travelCost - A.travelCost) /
-            (A.pumpPrice - B.pumpPrice);
+        $("breakEven").textContent =
+            "No minimum";
 
-        const cheaperPump =
-            A.pumpPrice < B.pumpPrice
-            ? nameA : nameB;
-
-        const dearerPump =
-            A.pumpPrice < B.pumpPrice
-            ? nameB : nameA;
-
-        if (breakEvenLitres > 0.000001) {
-
-            $("breakEven").textContent =
-                breakEvenLitres.toFixed(2) + " litres";
-
-            $("breakEvenMessage").textContent =
-                "Purchase more than approximately " +
-                breakEvenLitres.toFixed(2) +
-                " litres and " + cheaperPump +
-                " becomes the better deal. Below this " +
-                "volume, " + dearerPump +
-                " offers better overall value.";
-
-        } else {
-
-            $("breakEven").textContent =
-                "No minimum";
-
-            $("breakEvenMessage").textContent =
-                cheaperPump +
-                " offers better overall value regardless " +
-                "of how much petrol you purchase.";
-
-        }
+        $("breakEvenMessage").textContent =
+            cheaperPump +
+            " offers better overall value regardless " +
+            "of how much petrol you purchase.";
 
     }
 
 }
 
-// CLEAR COMPARISON
+// CLEAR CURRENT COMPARISON
 
 function clearComparison() {
 
-    stationFields.forEach(id => {
+    // Clear only the currently selected journey type.
 
-        $(id).value = "";
+    modeData[currentMode] = emptyStations();
 
-    });
+    restoreCurrentMode();
 
     calculate();
 
-    try {
+    const modeName = currentMode === "round"
+        ? "Round Trip"
+        : "Along the Way";
 
-        let saved = {};
+    // Remove the selected comparison from saved storage
+    // without changing the other saved journey.
+
+    try {
 
         const existing = localStorage.getItem(
             STORAGE_KEY
         );
 
+        let saved;
+
         if (existing !== null) {
 
             try {
 
-                const parsed = JSON.parse(existing);
-
-                if (parsed && typeof parsed === "object") {
-
-                    saved = parsed;
-
-                }
+                saved = JSON.parse(existing);
 
             } catch (error) {
 
-                saved = {};
+                saved = null;
 
             }
 
         }
+
+        if (!saved || typeof saved !== "object") {
+
+            saved = {
+
+                economy: "7",
+
+                litres: "50",
+
+                mode: currentMode,
+
+                round: emptyStations(),
+
+                along: emptyStations()
+
+            };
+
+            // Preserve previously saved V1.1 station data.
+
+            const old = localStorage.getItem(
+                "fuelorfool_settings"
+            );
+
+            if (old !== null) {
+
+                try {
+
+                    saved.round = copyStationData(
+                        JSON.parse(old)
+                    );
+
+                } catch (error) {
+
+                    // Continue with empty saved settings.
+
+                }
+
+            }
+
+        }
+
+        saved[currentMode] = emptyStations();
 
         if (valid("economy")) {
 
@@ -1483,11 +2076,7 @@ function clearComparison() {
 
         }
 
-        stationFields.forEach(id => {
-
-            saved[id] = "";
-
-        });
+        saved.mode = currentMode;
 
         localStorage.setItem(
             STORAGE_KEY,
@@ -1495,14 +2084,21 @@ function clearComparison() {
         );
 
         showMessage(
-            "✓ Comparison cleared. Vehicle details retained."
+
+            "✓ " + modeName +
+            " cleared. Other journey details retained."
+
         );
 
     } catch (error) {
 
         showMessage(
-            "Comparison cleared, but saved settings could not be updated.",
+
+            "Comparison cleared, but saved settings " +
+            "could not be updated.",
+
             true
+
         );
 
     }
@@ -1511,16 +2107,27 @@ function clearComparison() {
 
 // EVENT LISTENERS
 
-fields.forEach(id => {
+allFields.forEach(id => {
 
     $(id).addEventListener("input", () => {
 
         hideMessage();
+
         calculate();
 
     });
 
 });
+
+$("roundButton").addEventListener(
+    "click",
+    () => switchMode("round")
+);
+
+$("alongButton").addEventListener(
+    "click",
+    () => switchMode("along")
+);
 
 $("clearButton").addEventListener(
     "click",
@@ -1535,6 +2142,7 @@ $("saveButton").addEventListener(
 // INITIALISE
 
 loadSettings();
+
 calculate();
 
 </script>
